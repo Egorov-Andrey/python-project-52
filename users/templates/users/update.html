@@ -11,25 +11,19 @@
             
             <!-- Имя -->
             <div class="mb-3">
-                <label for="{{ form.first_name.id_for_label }}" class="block text-sm text-gray-600 mb-1">
-                    Имя:
-                </label>
+                <label for="{{ form.first_name.id_for_label }}" class="block text-sm text-gray-600 mb-1">Имя:</label>
                 {{ form.first_name }}
             </div>
             
             <!-- Фамилия -->
             <div class="mb-3">
-                <label for="{{ form.last_name.id_for_label }}" class="block text-sm text-gray-600 mb-1">
-                    Фамилия:
-                </label>
+                <label for="{{ form.last_name.id_for_label }}" class="block text-sm text-gray-600 mb-1">Фамилия:</label>
                 {{ form.last_name }}
             </div>
             
             <!-- Имя пользователя -->
             <div class="mb-3">
-                <label for="{{ form.username.id_for_label }}" class="block text-sm text-gray-600 mb-1">
-                    Имя пользователя:
-                </label>
+                <label for="{{ form.username.id_for_label }}" class="block text-sm text-gray-600 mb-1">Имя пользователя:</label>
                 <p class="text-xs text-gray-400 mb-1">
                     Обязательное поле. Не более 150 символов. Только буквы, цифры и символы @/./+-/_`.
                 </p>

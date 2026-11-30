@@ -18,17 +18,13 @@
 
             <!-- Поле Логина -->
             <div class="mb-6">
-                <label for="{{ form.username.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
-                    Имя пользователя
-                </label>
+                <label for="{{ form.username.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">Имя пользователя</label>
                 {{ form.username }}
             </div>
 
             <!-- Поле Пароля -->
             <div class="mb-6">
-                <label for="{{ form.password.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
-                    Пароль
-                </label>
+                <label for="{{ form.password.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">Пароль</label>
                 {{ form.password }}
             </div>
 
@@ -38,8 +34,6 @@
                     {{ form.non_field_errors.0 }}
                 </div>
             {% endif %}
-
-            <!-- Кнопка: теперь она идеально сочетается с полями -->
             
             <div class="mt-3">
             <button 

@@ -38,7 +38,7 @@ def create_view(request):
             user = form.save()
             login(request, user)
             messages.info(request, "Пользователь успешно зарегистрирован")
-            return redirect('main')
+            return redirect('login')
     else:
         form = CustomUserCreationForm()
     
@@ -55,10 +55,11 @@ class CustomUpdateView(SuccessMessageMixin, UpdateView):
         if not request.user.is_authenticated:
             return redirect_to_login(request.get_full_path())
         obj = self.get_object()
-        if request.user != obj and request.user.has_perm('users.change_user'):
-            return redirect('main')
-        
-        return super().dispatch(request, *args, **kwargs)
+        if request.user == obj or request.user.has_perm('users.change_user'):
+            return super().dispatch(request, *args, **kwargs)
+
+        messages.error(request, ("У вас нет прав для изменений"))
+        return redirect('main')
 
     def get_success_url(self):
         return reverse_lazy('main')
@@ -88,7 +89,7 @@ class UserDeleteView(LoginRequiredMixin, SuccessMessageMixin, DeleteView):
         return super().delete(request, *args, **kwargs)
 
 
-class UserListView(LoginRequiredMixin, ListView):
+class UserListView(ListView):
 
     model = User
     template_name = 'users/list.html'
