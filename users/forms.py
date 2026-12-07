@@ -40,19 +40,34 @@ class CustomUserCreationForm(UserCreationForm):
 
     class Meta:
         model = User
-        fields = ('first_name', 'last_name', 'username', 'password1', 'password2')
+        fields = ('first_name', 'last_name')
 
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-        self.fields['username'].widget.attrs.update({
+    username = forms.CharField(
+        label='Имя пользователя',
+        help_text='Обязательное поле. Не более 150 символов. Только буквы, цифры и символы @/./+-/_.',
+        required=True,
+        widget=forms.TextInput(attrs={
             'class': 'w-full border border-gray-300 rounded px-3 py-1.5 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500'
         })
-        self.fields['password1'].widget.attrs.update({
-            'class': 'w-full border border-gray-300 rounded px-3 py-1.5 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500'
-        })
-        self.fields['password2'].widget.attrs.update({
-            'class': 'w-full border border-gray-300 rounded px-3 py-1.5 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500'
-        })
+    )
+
+    password1 = forms.CharField(
+            label='Пароль',
+            help_text='Ваш пароль должен содержать как минимум 3 символа.',
+            required=True,
+            widget=forms.PasswordInput(attrs={
+                'class': 'w-full border border-gray-300 rounded px-3 py-1.5 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500'
+            })
+        )
+
+    password2 = forms.CharField(
+                label='Подтверждение пароля',
+                help_text='Для подтверждения введите, пожалуйста, пароль ещё раз.',
+                required=True,
+                widget=forms.PasswordInput(attrs={
+                    'class': 'w-full border border-gray-300 rounded px-3 py-1.5 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500'
+                })
+            )
 
 
 class CustomUserUpdateForm(forms.ModelForm):

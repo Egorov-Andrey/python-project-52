@@ -12,39 +12,42 @@
             <!-- Имя -->
             <div class="block text-sm text-gray-600 mb-1">
             {{ form.first_name.label_tag }}
-            {{ form.first_name }}
             </div>
+            {{ form.first_name }}
+
             <!-- Фамилия -->
             <div class="block text-sm text-gray-600 mb-1">
             {{ form.last_name.label_tag }}
+            </div>
             {{ form.last_name }}
-            </div>
+
             <!-- Имя пользователя -->
-            <div class="mb-3">
-                <label for="username" class="block text-sm text-gray-600 mb-1">Имя пользователя</label>
-                <p class="text-xs text-gray-400 mb-1">
-                    Обязательное поле. Не более 150 символов. Только буквы, цифры и символы @/./+-/_`.
-                </p>
-                {{ form.username }}
+            <div class="block text-sm text-gray-600 mb-1">
+            {{ form.username.label_tag }}
             </div>
+            <div class="text-xs text-gray-400 mb-1">
+            {{ form.username.help_text }}
+            </div>
+            {{ form.username }}
             
             <!-- Пароль -->
-            <div class="mb-3">
-                <label for="password1" class="block text-sm text-gray-600 mb-1">Пароль</label>
-                <p class="text-xs text-gray-400 mb-1">
-                    Ваш пароль должен содержать как минимум 3 символа.
-                </p>
-                {{ form.password1 }}
+            <div class="block text-sm text-gray-600 mb-1">
+            {{ form.password1.label_tag }}
             </div>
+             <div class="text-xs text-gray-400 mb-1">
+            {{ form.password1.help_text }}
+            </div>
+            {{ form.password1 }}
             
             <!-- Подтверждение пароля -->
-            <div class="mb-4">
-                <label for="password2" class="block text-sm text-gray-600 mb-1">Подтверждение пароля</label>
-                <p class="text-xs text-gray-400 mb-1">
-                    Для подтверждения введите, пожалуйста, пароль ещё раз.
-                </p>
-                {{ form.password2 }}
+            <div class="block text-sm text-gray-600 mb-1">
+            {{ form.password2.label_tag }}
             </div>
+             <div class="text-xs text-gray-400 mb-1">
+            {{ form.password2.help_text }}
+            </div>
+            {{ form.password2 }}
+
             
             <!-- Ошибки формы -->
             {% if form.errors %}
