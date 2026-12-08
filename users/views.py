@@ -1,5 +1,4 @@
 from django.contrib import messages
-from django.contrib.auth import login
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.auth.models import User
 from django.contrib.auth.views import LoginView, LogoutView, redirect_to_login
@@ -35,9 +34,8 @@ def create_view(request):
     if request.method == 'POST':
         form = CustomUserCreationForm(request.POST)
         if form.is_valid():
-            user = form.save()
-            login(request, user)
-            messages.info(request, "Пользователь успешно зарегистрирован")
+            form.save()
+            messages.success(request, "Пользователь успешно зарегистрирован")
             return redirect('login')
     else:
         form = CustomUserCreationForm()
