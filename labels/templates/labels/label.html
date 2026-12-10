@@ -36,11 +36,11 @@
                             {{ label.created_at|date:"d.m.Y H:i" }}
                         </td>
                         <td class="px-4 py-2 text-sm">
-                            <a href="{% url 'label_update' label.id %}" 
+                            <a href="{% url 'labels_update' label.id %}" 
                                class="text-blue-600 hover:text-blue-800 block">
                                 Изменить
                             </a>
-                            <a href="{% url 'label_delete' label.id %}" 
+                            <a href="{% url 'labels_delete' label.id %}" 
                                class="text-blue-600 hover:text-blue-800 block">
                                 Удалить
                             </a>
