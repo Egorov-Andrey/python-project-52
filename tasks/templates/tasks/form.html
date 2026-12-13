@@ -17,9 +17,7 @@
         
         <!-- Имя -->
         <div class="mb-4">
-            <label for="{{ form.name.id_for_label }}" class="block text-sm text-gray-600 mb-1">
-                Имя:
-            </label>
+            <label for="{{ form.name.id_for_label }}" class="block text-sm text-gray-600 mb-1">Имя:</label>
             {% if form.name.errors %}
                 <p class="text-red-500 text-sm mb-1">{{ form.name.errors.0 }}</p>
             {% endif %}
