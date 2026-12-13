@@ -45,7 +45,7 @@ class LabelDeleteView(LoginRequiredMixin, DeleteView):
             messages.error(self.request, "Невозможно удалить метку")
             return redirect('labels')
         
-        messages.success(self.request, "Метка успешно удалёна")
+        messages.success(self.request, "Метка успешно удалена")
         return super().form_valid(form)
 
 
