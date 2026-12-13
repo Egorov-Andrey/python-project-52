@@ -20,7 +20,7 @@ class LabelCreateView(LoginRequiredMixin, SuccessMessageMixin, CreateView):
     fields = ['name']
     template_name = 'labels/form.html'
     success_url = reverse_lazy('labels')
-    success_message = "Статус успешно создан"
+    success_message = "Метка успешно создана"
     login_url = 'login'
 
 
@@ -29,7 +29,7 @@ class LabelUpdateView(LoginRequiredMixin, SuccessMessageMixin, UpdateView):
     fields = ['name']
     template_name = 'labels/form.html'
     success_url = reverse_lazy('labels')
-    success_message = "Статус успешно изменён"
+    success_message = "Метка успешно изменена"
     login_url = 'login'
 
 
@@ -45,7 +45,7 @@ class LabelDeleteView(LoginRequiredMixin, DeleteView):
             messages.error(self.request, "Невозможно удалить метку")
             return redirect('labels')
         
-        messages.success(self.request, "Метка успешна удалён")
+        messages.success(self.request, "Метка успешна удалёна")
         return super().form_valid(form)
 
 

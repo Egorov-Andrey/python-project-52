@@ -22,6 +22,12 @@ class CustomLoginForm(AuthenticationForm):
 
 class CustomUserCreationForm(UserCreationForm):
 
+    def clean_username(self):
+        username = self.cleaned_data["username"]
+        if User.objects.filter(username=username).exists():
+            raise forms.ValidationError("already exists")
+        return username
+
     first_name = forms.CharField(
         label='Имя',
         required=False,

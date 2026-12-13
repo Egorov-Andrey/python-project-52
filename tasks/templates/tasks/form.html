@@ -32,9 +32,7 @@
         
         <!-- Описание -->
         <div class="mb-4">
-            <label for="{{ form.description.id_for_label }}" class="block text-sm text-gray-600 mb-1">
-                Описание:
-            </label>
+            <label for="{{ form.description.id_for_label }}" class="block text-sm text-gray-600 mb-1">Описание:</label>
             {% if form.description.errors %}
                 <p class="text-red-500 text-sm mb-1">{{ form.description.errors.0 }}</p>
             {% endif %}
@@ -46,9 +44,7 @@
         
         <!-- Статус -->
         <div class="mb-4">
-            <label for="{{ form.status.id_for_label }}" class="block text-sm text-gray-600 mb-1">
-                Статус:
-            </label>
+            <label for="{{ form.status.id_for_label }}" class="block text-sm text-gray-600 mb-1">Статус:</label>
             {% if form.status.errors %}
                 <p class="text-red-500 text-sm mb-1">{{ form.status.errors.0 }}</p>
             {% endif %}
@@ -65,9 +61,7 @@
         
         <!-- Исполнитель -->
         <div class="mb-4">
-            <label for="{{ form.executor.id_for_label }}" class="block text-sm text-gray-600 mb-1">
-                Исполнитель:
-            </label>
+            <label for="{{ form.executor.id_for_label }}" class="block text-sm text-gray-600 mb-1">Исполнитель:</label>
             {% if form.executor.errors %}
                 <p class="text-red-500 text-sm mb-1">{{ form.executor.errors.0 }}</p>
             {% endif %}
@@ -84,9 +78,7 @@
         
         <!-- Метки -->
         <div class="mb-6">
-            <label for="{{ form.labels.id_for_label }}" class="block text-sm text-gray-600 mb-1">
-                Метки:
-            </label>
+            <label for="{{ form.labels.id_for_label }}" class="block text-sm text-gray-600 mb-1">Метки:</label>
             {% if form.labels.errors %}
                 <p class="text-red-500 text-sm mb-1">{{ form.labels.errors.0 }}</p>
             {% endif %}

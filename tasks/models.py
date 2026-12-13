@@ -6,7 +6,7 @@ from statuses.models import Status
 
 
 class Task(models.Model):
-    name = models.CharField(max_length=100, unique=True)
+    name = models.CharField(max_length=100, unique=True, error_messages={"unique": "already exists",})
     description = models.TextField(blank=True)
 
     author = models.ForeignKey(

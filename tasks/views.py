@@ -1,7 +1,8 @@
+from django.contrib import messages
 from django.contrib.auth import get_user_model
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.messages.views import SuccessMessageMixin
-from django.shortcuts import render
+from django.shortcuts import redirect, render
 from django.urls import reverse_lazy
 from django.views.generic import (
     CreateView,
@@ -81,9 +82,16 @@ class TaskUpdateView(LoginRequiredMixin, SuccessMessageMixin, UpdateView):
 
 
 class TaskDeleteView(LoginRequiredMixin, SuccessMessageMixin, DeleteView):
-
     model = Task
     template_name = 'tasks/delete.html'
     success_url = reverse_lazy('tasks')
     success_message = "Задача успешно удалена"
     login_url = 'login'
+
+    def dispatch(self, request, *args, **kwargs):
+        task = self.get_object()
+        if request.user != task.author:
+            messages.error(request, ("Задачу может удалить только ее автор"))
+            return redirect('tasks')
+        return super().dispatch(request, *args, **kwargs)
+
