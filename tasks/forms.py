@@ -1,6 +1,6 @@
 from django import forms
 
-from .models import Task
+from .models import Label, Task, User
 
 
 class TaskForm(forms.ModelForm):
@@ -31,4 +31,8 @@ class TaskForm(forms.ModelForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+
+        self.fields['executor'].queryset = User.objects.filter(is_active=True)
+        self.fields['labels'].queryset = Label.objects.all()
         self.fields['executor'].empty_label = 'Выберите исполнителя'
+        
