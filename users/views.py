@@ -12,7 +12,7 @@ from .forms import CustomLoginForm, CustomUserCreationForm, CustomUserUpdateForm
 # Create your views here.
 
 
-class CustomLoginView(SuccessMessageMixin, LoginView):
+class CustomLoginView(LoginView):
     form_class = CustomLoginForm
     template_name = 'users/login.html'
     redirect_authenticated_user = True
