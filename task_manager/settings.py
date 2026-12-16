@@ -42,6 +42,7 @@ sentry_sdk.init(dsn=os.getenv("SENTRY_SDK"),
 
                 integrations=[DjangoIntegration()],)
 
+
 # Application definition
 
 INSTALLED_APPS = [
