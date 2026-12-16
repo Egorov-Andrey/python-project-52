@@ -25,12 +25,12 @@ class CustomLoginView(SuccessMessageMixin, LoginView):
         return super().form_valid(form)
 
 
-class CustomLogoutView(SuccessMessageMixin, LogoutView):
+class CustomLogoutView(LogoutView):
+    next_page = reverse_lazy('login')
     
     def get_success_url(self):
         messages.success(self.request, "Вы разлогинены")
-        return reverse_lazy('login')
-
+        return super().get_success_url()
 
 
 def create_view(request):
