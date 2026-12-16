@@ -1,22 +1,27 @@
-<header class="bg-white border-b border-gray-200">
+<header class="border-b border-gray-200">
     <div class="max-w-7xl mx-auto px-4 py-3">
         <div class="flex justify-between items-center">
-            
             <div class="flex items-center space-x-6">
-                <a class="text-gray-800 font-medium">Менеджер задач</a>
-                <a class="text-gray-600 hover:text-gray-900" href="{% url 'users' %}">Пользователи</a>
-                <a class="text-gray-600 hover:text-gray-900" href="{% url 'statuses' %}">Статусы</a>
-                <a class="text-gray-600 hover:text-gray-900" href="{% url 'labels' %}">Метки</a>
-                <a class="text-gray-600 hover:text-gray-900" href="{% url 'tasks' %}">Задачи</a>
+                <span class="text-gray-700 font-medium"><a href="{% url 'main' %}">Менеджер задач</a></span>
+                {% if user.is_authenticated %}
+                    <span class="text-gray-500"><a href="{% url 'users' %}">Пользователи</a></span>
+                    <span class="text-gray-500"><a href="{% url 'tasks' %}">Задачи</a></span>
+                    <span class="text-gray-500"><a href="{% url 'statuses' %}">Статусы</a></span>
+                    <span class="text-gray-500"><a href="{% url 'labels' %}">Метки</a></span>
+                {% endif %}
             </div>
 
-            <div>
-                <form method="post" action="{% url 'logout' %}" class="inline">
-                    {% csrf_token %}
-                    <button type="submit" class="text-gray-600 hover:text-gray-900">
-                        Выход
-                    </button>
-                </form>
+            <div class="flex items-center space-x-6">
+                {% if user.is_authenticated %}
+                    <form method="post" action="{% url 'logout' %}" class="inline">
+                        {% csrf_token %}
+                        <button type="submit" class="text-gray-500 hover:text-gray-900">Выход</button>
+                    </form>
+                {% else %}
+                    <span class="text-gray-500"><a href="{% url 'login' %}">Вход</a></span>
+                    <span class="text-gray-500"><a href="{% url 'user_create' %}">Регистрация</a></span>
+                {% endif %}
+                {% include "lang_form.html" with redirect_to=request.path %}
             </div>
         </div>
     </div>
