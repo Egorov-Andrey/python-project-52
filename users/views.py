@@ -26,8 +26,11 @@ class CustomLoginView(SuccessMessageMixin, LoginView):
 
 
 class CustomLogoutView(SuccessMessageMixin, LogoutView):
-    success_message = "Вы разлогинены"
-    next_page = reverse_lazy('login')
+    
+    def get_success_url(self):
+        messages.success(self.request, "Вы разлогинены")
+        return reverse_lazy('login')
+
 
 
 def create_view(request):

@@ -16,18 +16,17 @@ Including another URLconf
 """
 from django.conf.urls.i18n import set_language
 from django.contrib import admin
-from django.contrib.auth import views as auth_views
 from django.urls import include, path
 
 from pages import views
-from users.views import CustomLoginView
+from users.views import CustomLoginView, CustomLogoutView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', views.about, name='main'),
     path('i18n/', set_language, name='set_language'),
     path('login/', CustomLoginView.as_view(), name='login'),
-    path('logout/', auth_views.LogoutView.as_view(), name='logout'),
+    path('logout/', CustomLogoutView.as_view(), name='logout'),
     path('users/', include("users.urls")),
     path('statuses/', include("statuses.urls")),
     path('tasks/', include("tasks.urls")),
