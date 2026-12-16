@@ -15,13 +15,13 @@ from .forms import CustomLoginForm, CustomUserCreationForm, CustomUserUpdateForm
 class CustomLoginView(SuccessMessageMixin, LoginView):
     form_class = CustomLoginForm
     template_name = 'users/login.html'
-    success_message = "Вы залогинены"
     redirect_authenticated_user = True
 
     def get_success_url(self):
         return reverse_lazy('main')
 
     def form_valid(self, form):
+        messages.success(self.request, "Вы залогинены")
         return super().form_valid(form)
 
 
