@@ -15,6 +15,7 @@ class UserChoiceField(forms.ModelChoiceField):
 class TaskForm(forms.ModelForm):
     executor = UserChoiceField(
         queryset=User.objects.filter(is_active=True),
+        required=False,
         empty_label='Выберите исполнителя',
         widget=forms.Select(attrs={'class': CHOICES_CLASS}),
     )
