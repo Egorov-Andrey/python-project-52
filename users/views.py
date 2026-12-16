@@ -63,7 +63,7 @@ class CustomUpdateView(SuccessMessageMixin, UpdateView):
         return redirect('main')
 
     def get_success_url(self):
-        return reverse_lazy('main')
+        return reverse_lazy('users')
 
 
 class UserDeleteView(LoginRequiredMixin, SuccessMessageMixin, DeleteView):
