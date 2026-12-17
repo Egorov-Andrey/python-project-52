@@ -71,7 +71,7 @@ class UserDeleteView(LoginRequiredMixin, SuccessMessageMixin, DeleteView):
     model = User
     template_name = 'users/delete.html'
     success_url = reverse_lazy('users')
-    success_message = "Пользователь успешно удалён"
+    success_message = "Пользователь успешно удален"
     login_url = 'login'
 
     def get_context_data(self, **kwargs):
