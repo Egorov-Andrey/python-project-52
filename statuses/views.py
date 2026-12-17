@@ -29,7 +29,7 @@ class StatusUpdateView(LoginRequiredMixin, SuccessMessageMixin, UpdateView):
     fields = ['name']
     template_name = 'statuses/form.html'
     success_url = reverse_lazy('statuses')
-    success_message = "Статус успешно изменён"
+    success_message = "Статус успешно изменен"
     login_url = 'login'
 
 
