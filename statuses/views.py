@@ -46,7 +46,7 @@ class StatusDeleteView(LoginRequiredMixin, DeleteView):
             messages.error(self.request, "Невозможно удалить статус")
             return redirect('statuses')
         
-        messages.success(self.request, "Статус успешно удалён")
+        messages.success(self.request, "Статус успешно удален")
         return super().form_valid(form)
 
 
