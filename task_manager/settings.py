@@ -25,7 +25,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/
 
-ALLOWED_HOSTS = ['webserver', '127.0.0.1', 'localhost']
+ALLOWED_HOSTS = ['webserver', '127.0.0.1', 'localhost', 'python-project-52-1tkq.onrender.com']
 
 SECRET_KEY = os.getenv("SECRET_KEY")
 DEBUG = os.getenv("DEBUG", "False") == "True"
@@ -54,11 +54,12 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'django_extensions',
     'django_tailwind_cli',
+    'django_filters',
     'pages',
     'users',
     'statuses',
     'labels',
-    'tasks'
+    'tasks',
 ]
 
 MIDDLEWARE = [
@@ -163,18 +164,21 @@ LANGUAGES = [
 ]
 
 # This production code might break development mode, so we check whether we're
-#  in DEBUG mode
+# in DEBUG mode
 if not DEBUG:
     # Tell Django to copy static assets into a path called `staticfiles` (this
     #  is specific to Render)
-    STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
+    STATIC_ROOT = BASE_DIR / 'staticfiles'
 
     # Enable the WhiteNoise storage backend, which compresses static files
     #  to reduce disk use
     # and renames the files with unique names for each version to support
     #  long-term caching
-    STATICFILES_STORAGE = 'whitenoise.storage.' \
-    'CompressedManifestStaticFilesStorage'
+    STORAGES = {
+        "staticfiles": {
+            "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
+        },
+    }
 
 TAILWIND_CLI_VERSION = "4.1.3"
 

@@ -2,7 +2,7 @@ from django.contrib import messages
 from django.contrib.auth import get_user_model
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.messages.views import SuccessMessageMixin
-from django.shortcuts import redirect, render
+from django.shortcuts import redirect
 from django.urls import reverse_lazy
 from django.views.generic import (
     CreateView,
@@ -12,43 +12,31 @@ from django.views.generic import (
     UpdateView,
 )
 
+from .filter import TaskFilter
 from .forms import TaskForm
-from .models import Label, Status, Task
+from .models import Task
 
 User = get_user_model()
 
 
 class TaskListView(LoginRequiredMixin, ListView):
-    model = Task
     template_name = 'tasks/list.html'
     context_object_name = 'tasks'
     login_url = 'login'
+    filterset_class = TaskFilter
     
     def get_queryset(self):
-        queryset = super().get_queryset()
-        
-        status_id = self.request.GET.get('status')
-        if status_id:
-            queryset = queryset.filter(status_id=status_id)
+        queryset = Task.objects.select_related('status', 'author', 'executor')
+        self.filterset = TaskFilter(
+            self.request.GET,
+            queryset=queryset,
+            request=self.request,
+        )
+        return self.filterset.qs
 
-        executor_id = self.request.GET.get('executor')
-        if executor_id:
-            queryset = queryset.filter(executor_id=executor_id)
-        
-        label_id = self.request.GET.get('label')
-        if label_id:
-            queryset = queryset.filter(labels__id=label_id)
-        
-        if self.request.GET.get('own_tasks'):
-            queryset = queryset.filter(author=self.request.user)
-        
-        return queryset.select_related('status', 'author', 'executor')
-    
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        context['statuses'] = Status.objects.all()
-        context['users'] = User.objects.all()
-        context['labels'] = Label.objects.all()
+        context['filter'] = self.filterset
         return context
 
 
@@ -89,9 +77,11 @@ class TaskDeleteView(LoginRequiredMixin, SuccessMessageMixin, DeleteView):
     login_url = 'login'
 
     def dispatch(self, request, *args, **kwargs):
-        task = self.get_object()
-        if request.user != task.author:
-            messages.error(request, ("Задачу может удалить только ее автор"))
+        if not request.user.is_authenticated:
+            return self.handle_no_permission()
+        self.object = self.get_object()
+        if request.user != self.object.author:
+            messages.error(request, "Задачу может удалить только ее автор")
             return redirect('tasks')
         return super().dispatch(request, *args, **kwargs)
 

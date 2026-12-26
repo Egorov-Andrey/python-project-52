@@ -5,7 +5,7 @@ from django.contrib.auth.views import LoginView, LogoutView, redirect_to_login
 from django.contrib.messages.views import SuccessMessageMixin
 from django.shortcuts import redirect, render
 from django.urls import reverse_lazy
-from django.views.generic import DeleteView, ListView, UpdateView
+from django.views.generic import CreateView, DeleteView, ListView, UpdateView
 
 from .forms import CustomLoginForm, CustomUserCreationForm, CustomUserUpdateForm
 
@@ -33,17 +33,11 @@ class CustomLogoutView(LogoutView):
         return super().get_success_url()
 
 
-def create_view(request):
-    if request.method == 'POST':
-        form = CustomUserCreationForm(request.POST)
-        if form.is_valid():
-            form.save()
-            messages.success(request, "Пользователь успешно зарегистрирован")
-            return redirect('login')
-    else:
-        form = CustomUserCreationForm()
-    
-    return render(request, 'users/register.html', {'form': form})
+class CustomRegisterView(SuccessMessageMixin, CreateView):
+    form_class = CustomUserCreationForm
+    template_name = 'users/register.html'
+    success_url = reverse_lazy('login')
+    success_message = "Пользователь успешно зарегистрирован"
 
 
 class CustomUpdateView(SuccessMessageMixin, UpdateView):
@@ -59,7 +53,7 @@ class CustomUpdateView(SuccessMessageMixin, UpdateView):
         if request.user == obj or request.user.has_perm('users.change_user'):
             return super().dispatch(request, *args, **kwargs)
 
-        messages.error(request, ("У вас нет прав для изменений"))
+        messages.error(request, ("У вас нет прав для изменения"))
         return redirect('main')
 
     def get_success_url(self):
@@ -71,23 +65,18 @@ class UserDeleteView(LoginRequiredMixin, SuccessMessageMixin, DeleteView):
     model = User
     template_name = 'users/delete.html'
     success_url = reverse_lazy('users')
-    success_message = "Пользователь успешно удален"
-    login_url = 'login'
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context['user_to_delete'] = self.get_object()
         return context
 
-    def delete(self, request, *args, **kwargs):
-
-        user_to_delete = self.get_object()
-        
-        if request.user == user_to_delete:
-            messages.error(request, "Вы не можете удалить самого себя")
+    def form_valid(self, form):
+        if self.request.user != self.get_object():
+            messages.error(self.request, "Вы можете удалить только свой аккаунт")
             return redirect('users')
-        
-        return super().delete(request, *args, **kwargs)
+        messages.success(self.request, "Пользователь успешно удален")
+        return super().form_valid(form)
 
 
 class UserListView(ListView):

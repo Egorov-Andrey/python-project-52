@@ -20,53 +20,29 @@
             <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
                 <div class="flex items-center">
                     <label for="status" class="text-sm text-gray-600 mr-2 whitespace-nowrap">Статус:</label>
-                    <select name="status" id="status" 
-                            class="border border-gray-300 rounded px-3 py-1.5 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 min-w-[180px]">
-                        <option value="">Не выбрано</option>
-                        {% for status in statuses %}
-                            <option value="{{ status.id }}" {% if request.GET.status == status.id|stringformat:"s" %}selected{% endif %}>
-                                {{ status.name }}
-                            </option>
-                        {% endfor %}
-                    </select>
+                    {{ filter.form.status }}
                 </div>
 
                 <div class="flex items-center">
                     <label for="executor" class="text-sm text-gray-600 mr-2 whitespace-nowrap">Исполнитель:</label>
-                    <select name="executor" id="executor" 
-                            class="border border-gray-300 rounded px-3 py-1.5 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 min-w-[180px]">
-                        <option value="">Не выбрано</option>
-                        {% for user in users %}
-                            <option value="{{ user.id }}" {% if request.GET.executor == user.id|stringformat:"s" %}selected{% endif %}>
-                                {{ user.username }}
-                            </option>
-                        {% endfor %}
-                    </select>
+                    {{ filter.form.executor }}
                 </div>
             </div>
 
             <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
                 <div class="flex items-center">
                     <label for="label" class="text-sm text-gray-600 mr-2 whitespace-nowrap">Метка:</label>
-                    <select name="label" id="label" 
-                            class="border border-gray-300 rounded px-3 py-1.5 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 min-w-[180px]">
-                        <option value="">Не выбрано</option>
-                        {% for label in labels %}
-                            <option value="{{ label.id }}" {% if request.GET.label == label.id|stringformat:"s" %}selected{% endif %}>
-                                {{ label.name }}
-                            </option>
-                        {% endfor %}
-                    </select>
+                    {{ filter.form.label }}
                 </div>
 
                 <div class="flex items-center">
                     <input type="checkbox" name="own_tasks" id="own_tasks" value="1"
-                           {% if request.GET.own_tasks %}checked{% endif %}
-                           class="rounded border-gray-300 text-blue-600 focus:ring-blue-500 mr-2">
+                            {% if request.GET.own_tasks %}checked{% endif %}
+                            class="rounded border-gray-300 text-blue-600 focus:ring-blue-500 mr-2">
                     <label for="own_tasks" class="text-sm text-gray-600 whitespace-nowrap">
                         Только свои задачи:
                     </label>
-                </div>
+                </div>    
 
                 <button type="submit" 
                         class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium px-4 py-1.5 rounded transition-colors">

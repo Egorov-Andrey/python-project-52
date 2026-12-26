@@ -6,12 +6,12 @@ from statuses.models import Status
 
 
 class Task(models.Model):
-    name = models.CharField(max_length=100, unique=True, error_messages={"unique": "already exists",})
+    name = models.CharField(max_length=100, unique=True, error_messages={"unique": "already exists", })
     description = models.TextField(blank=True)
 
     author = models.ForeignKey(
         User,
-        on_delete=models.CASCADE,
+        on_delete=models.PROTECT,
         related_name='authored_tasks',
         null=True,
         blank=True

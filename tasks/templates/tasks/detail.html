@@ -34,7 +34,11 @@
                     <tr>
                         <td class="py-1 text-gray-600 w-48 align-top">Автор</td>
                         <td class="py-1 text-gray-800">
-                            {{ task.author.first_name|default:task.author.username }} {{ task.author.last_name }}
+                            {% if task.author %}
+                                {{ task.author.first_name|default:task.author.username }} {{ task.author.last_name }}
+                            {% else %}
+                                <span class="text-gray-400">—</span>
+                            {% endif %}
                         </td>
                     </tr>
                     <tr>
