@@ -1,35 +1,72 @@
+name: SonarCloud
 
-name: SonarQube
 on:
   push:
     branches:
       - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sonar-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   sonarqube:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      # нужен для collectstatic/migrate/тестов; fallback позволяет не ломать PR из форков
+      SECRET_KEY: ${{ secrets.SECRET_KEY || 'ci-dummy-secret-key-not-for-production' }}
+      DEBUG: "False"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
-      - uses: actions/setup-python@v5
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           python-version: "3.12"
+          enable-cache: true
 
-      - name: Install deps
-        run: |
-          pip install uv
-          uv sync --all-groups
+      - name: Setup (install, tailwind, collectstatic, migrate)
+        run: make setup
+
+      - name: Lint
+        run: make lint
+
+      - name: Check migrations
+        run: uv run python manage.py makemigrations --check --dry-run
 
       - name: Tests with coverage
-        env:
-          SECRET_KEY: ${{ secrets.SECRET_KEY }}
         run: |
-          uv run manage.py collectstatic --noinput
-          uv run coverage run manage.py test
+          uv run coverage run --branch manage.py test
           uv run coverage xml
 
-      - name: SonarQube Scan
-        uses: SonarSource/sonarqube-scan-action@df8fcbf68e4d0aa897a60b23717c13dec6bfe079
+      - name: Upload coverage report
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: coverage-xml
+          path: coverage.xml
+
+      - name: SonarCloud Scan
+        id: sonar-scan
+        # у fork-PR нет доступа к SONAR_TOKEN
+        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+        uses: SonarSource/sonarqube-scan-action@df8fcbf68e4d0aa897a60b23717c13dec6bfe079 # v9.0.0
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+
+      - name: SonarCloud Quality Gate check
+        if: steps.sonar-scan.outcome == 'success'
+        uses: SonarSource/sonarqube-quality-gate-action@7a5fffe8e523c40e0c740b6bc2712ab503e52efa # v1.2.1
+        timeout-minutes: 10
+        with:
+          pollingTimeoutSec: 300
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
