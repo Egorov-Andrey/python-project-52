@@ -25,6 +25,7 @@ jobs:
         env:
           SECRET_KEY: ${{ secrets.SECRET_KEY }}
         run: |
+          uv run manage.py collectstatic --noinput
           uv run coverage run manage.py test
           uv run coverage xml
 
